@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Legend Gym – Train Hard. Stay Strong. Become a Legend.</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+============================================================ */
+:root {
+  --red:    #e01020;
+  --red2:   #ff2235;
+  --dark:   #090909;
+  --dark2:  #0f0f0f;
+  --dark3:  #161616;
+  --card:   #1a1a1a;
+  --border: #2a2a2a;
+  --text:   #e8e8e8;
+  --muted:  #888;
+  --white:  #ffffff;
+  --nav-h:  72px;
+  --font-head: 'Bebas Neue', sans-serif;
+  --font-cond: 'Barlow Condensed', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ============================================================
+   SCROLLBAR
+============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark2); }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+/* ============================================================
+   NAV
+============================================================ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px;
+  background: rgba(9,9,9,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  letter-spacing: 2px;
+  color: var(--white);
+}
+.nav-logo span { color: var(--red); }
+
+.nav-links {
+  display: flex; gap: 6px; align-items: center;
+}
+.nav-links li a, .nav-links li button {
+  padding: 8px 18px;
+  font-family: var(--font-cond);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text);
+  border-radius: 4px;
+  transition: background .2s, color .2s;
+  position: relative;
+}
+.nav-links li a::after {
+  content:''; position: absolute; bottom: 4px; left: 18px; right: 18px;
+  height: 2px; background: var(--red);
+  transform: scaleX(0); transition: transform .25s;
+}
+.nav-links li a:hover::after, .nav-links li a.active::after { transform: scaleX(1); }
+.nav-links li a:hover, .nav-links li a.active, .nav-links li button:hover {
+  color: var(--red2);
+}
+
+.nav-right { display: flex; align-items: center; gap: 12px; }
+.btn-admin {
+  padding: 9px 22px;
+  background: transparent;
+  border: 2px solid var(--red);
+  color: var(--red);
+  font-family: var(--font-cond);
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: background .2s, color .2s;
+}
+.btn-admin:hover { background: var(--red); color: var(--white); }
+
+/* Hamburger */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 26px; height: 2px;
+  background: var(--text); border-radius: 2px;
+  transition: transform .3s, opacity .3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile menu */
+.mobile-menu {
+  display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
+  background: rgba(9,9,9,.97); backdrop-filter: blur(16px);
+  padding: 24px 32px; z-index: 999;
+  border-bottom: 2px solid var(--red);
+  flex-direction: column; gap: 4px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a, .mobile-menu button {
+  padding: 12px 0;
+  font-family: var(--font-cond);
+  font-size: 1.2rem; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--text);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  transition: color .2s;
+}
+.mobile-menu a:last-child, .mobile-menu button:last-child { border-bottom: none; }
+.mobile-menu a:hover, .mobile-menu button:hover { color: var(--red2); }
+
+/* ============================================================
+   SECTIONS SYSTEM
+============================================================ */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ============================================================
+   HERO
+============================================================ */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: var(--nav-h) 40px 0;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(135deg, rgba(224,16,32,.22) 0%, transparent 55%),
+    linear-gradient(0deg, rgba(9,9,9,.92) 0%, rgba(9,9,9,.45) 100%),
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(224,16,32,.03) 40px,
+      rgba(224,16,32,.03) 80px
+    ),
+    linear-gradient(160deg, #1a0305 0%, #0d0d0d 40%, #1a0a00 100%);
+}
+/* animated red line across hero */
+.hero-bg::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--red), transparent);
+  animation: scanline 3s ease-in-out infinite;
+}
+@keyframes scanline {
+  0%,100% { opacity: 0.4; transform: scaleX(.6); }
+  50% { opacity: 1; transform: scaleX(1); }
+}
+.hero-content {
+  position: relative; z-index: 2; text-align: center; max-width: 960px;
+}
+.hero-tag {
+  display: inline-block;
+  padding: 6px 20px;
+  border: 1px solid var(--red);
+  font-family: var(--font-cond);
+  font-size: .85rem; letter-spacing: 3px; text-transform: uppercase; color: var(--red);
+  margin-bottom: 28px;
+  animation: fadeUp .8s ease both;
+}
+.hero-title {
+  font-family: var(--font-head);
+  font-size: clamp(3.5rem, 9vw, 9rem);
+  line-height: .95;
+  letter-spacing: 2px;
+  color: var(--white);
+  animation: fadeUp .8s .15s ease both;
+}
+.hero-title span { color: var(--red); }
+.hero-sub {
+  margin: 28px auto 0;
+  max-width: 560px;
+  font-size: 1.1rem; font-weight: 300; color: rgba(232,232,232,.75);
+  line-height: 1.7;
+  animation: fadeUp .8s .3s ease both;
+}
+.hero-ctas {
+  margin-top: 40px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp .8s .45s ease both;
+}
+.btn-primary {
+  padding: 14px 38px;
+  background: var(--red);
+  color: var(--white);
+  font-family: var(--font-cond);
+  font-size: 1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  border-radius: 4px;
+  transition: background .2s, transform .2s, box-shadow .2s;
+  box-shadow: 0 4px 30px rgba(224,16,32,.35);
+}
+.btn-primary:hover {
+  background: var(--red2);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 40px rgba(224,16,32,.5);
+}
+.btn-outline {
+  padding: 14px 38px;
+  background: transparent;
+  border: 2px solid rgba(255,255,255,.3);
+  color: var(--white);
+  font-family: var(--font-cond);
+  font-size: 1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  border-radius: 4px;
+  transition: border-color .2s, color .2s, transform .2s;
+}
+.btn-outline:hover {
+  border-color: var(--red); color: var(--red);
+  transform: translateY(-2px);
+}
+/* stats bar */
+.hero-stats {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 60px; z-index: 2;
+  animation: fadeUp .8s .6s ease both;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: var(--font-head);
+  font-size: 2.4rem; color: var(--red); line-height: 1;
+}
+.stat-lbl {
+  font-family: var(--font-cond);
+  font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted);
+  margin-top: 4px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   PAGE SECTIONS WRAPPER
+============================================================ */
+.page-section {
+  min-height: calc(100vh - var(--nav-h));
+  padding: calc(var(--nav-h) + 60px) 40px 80px;
+  max-width: 1200px; margin: 0 auto;
+}
+.section-title {
+  font-family: var(--font-head);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.section-title span { color: var(--red); }
+.section-divider {
+  width: 60px; height: 3px;
+  background: var(--red);
+  margin: 16px 0 40px;
+}
+.section-sub {
+  font-size: 1.05rem; color: var(--muted);
+  max-width: 560px; line-height: 1.7; margin-bottom: 50px;
+}
+
+/* ============================================================
+   FITNESS CLUB – GALLERY
+============================================================ */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.gallery-card {
+  position: relative; overflow: hidden; border-radius: 6px;
+  aspect-ratio: 4/3;
+  cursor: pointer;
+}
+.gallery-card img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .5s ease;
+}
+.gallery-card:hover img { transform: scale(1.07); }
+.gallery-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(9,9,9,.8) 0%, transparent 60%);
+  opacity: 0; transition: opacity .3s;
+  display: flex; align-items: flex-end; padding: 20px;
+}
+.gallery-card:hover .gallery-card-overlay { opacity: 1; }
+.gallery-card-label {
+  font-family: var(--font-cond);
+  font-size: 1rem; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--white);
+}
+/* tall card */
+.gallery-card.tall { grid-row: span 2; aspect-ratio: unset; }
+
+/* ============================================================
+   TRAINING PROGRAMS
+============================================================ */
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+.program-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+  cursor: pointer;
+}
+.program-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 50px rgba(224,16,32,.2);
+  border-color: var(--red);
+}
+.program-img {
+  height: 220px; overflow: hidden; position: relative;
+}
+.program-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .5s;
+}
+.program-card:hover .program-img img { transform: scale(1.05); }
+.program-body { padding: 28px; }
+.program-icon {
+  width: 44px; height: 44px; background: rgba(224,16,32,.15);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; color: var(--red); margin-bottom: 16px;
+}
+.program-name {
+  font-family: var(--font-cond);
+  font-size: 1.4rem; font-weight: 800; text-transform: uppercase;
+  color: var(--white); margin-bottom: 10px;
+}
+.program-desc { font-size: .95rem; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+.program-features { display: flex; flex-wrap: wrap; gap: 8px; }
+.feat-tag {
+  padding: 4px 12px;
+  background: rgba(224,16,32,.1);
+  border: 1px solid rgba(224,16,32,.25);
+  border-radius: 20px;
+  font-size: .78rem; font-weight: 600; letter-spacing: .5px;
+  color: var(--red);
+}
+
+/* ============================================================
+   ABOUT US
+============================================================ */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+}
+@media(max-width:768px){ .about-grid { grid-template-columns: 1fr; } }
+.about-text p {
+  font-size: 1rem; line-height: 1.85; color: rgba(232,232,232,.8);
+  margin-bottom: 20px;
+}
+.about-text strong { color: var(--white); }
+.about-list { margin: 12px 0 24px 0; display: flex; flex-direction: column; gap: 10px; }
+.about-list li {
+  display: flex; align-items: center; gap: 10px;
+  font-size: .97rem; color: rgba(232,232,232,.8);
+}
+.about-list li i { color: var(--red); font-size: .85rem; }
+.about-highlight {
+  background: var(--card);
+  border-left: 3px solid var(--red);
+  padding: 24px 28px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 24px;
+}
+.about-highlight h4 {
+  font-family: var(--font-cond);
+  font-size: 1.1rem; font-weight: 800; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--red); margin-bottom: 8px;
+}
+.about-highlight p { font-size: .95rem; color: rgba(232,232,232,.75); line-height: 1.7; margin: 0; }
+.about-image-stack { position: relative; }
+.about-image-stack img {
+  width: 100%; border-radius: 8px;
+  border: 2px solid var(--border);
+}
+.about-badge {
+  position: absolute; bottom: -20px; right: -20px;
+  background: var(--red);
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--font-head);
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(224,16,32,.4);
+}
+.about-badge span:first-child { font-size: 2.2rem; line-height: 1; color: var(--white); }
+.about-badge span:last-child {
+  font-family: var(--font-cond);
+  font-size: .65rem; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,.8);
+}
+
+/* ============================================================
+   FIND US
+============================================================ */
+.findus-grid {
+  display: grid; grid-template-columns: 1fr 1.4fr; gap: 50px; align-items: start;
+}
+@media(max-width:768px){ .findus-grid { grid-template-columns: 1fr; } }
+.address-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 36px;
+}
+.address-card h3 {
+  font-family: var(--font-cond);
+  font-size: 1.2rem; font-weight: 800; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--red); margin-bottom: 24px;
+}
+.address-row {
+  display: flex; gap: 16px; align-items: flex-start; margin-bottom: 24px;
+}
+.address-icon {
+  width: 44px; height: 44px; background: rgba(224,16,32,.15);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  color: var(--red); font-size: 1.1rem; flex-shrink: 0;
+}
+.address-detail h5 {
+  font-family: var(--font-cond);
+  font-size: .9rem; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 4px;
+}
+.address-detail p { font-size: 1rem; color: var(--text); line-height: 1.5; }
+.hours-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.hours-table tr td {
+  padding: 6px 0; font-size: .92rem; color: var(--text); border-bottom: 1px solid var(--border);
+}
+.hours-table tr td:last-child { color: var(--red); text-align: right; font-weight: 600; }
+.map-container {
+  border-radius: 8px; overflow: hidden;
+  border: 2px solid var(--border);
+  height: 420px;
+}
+.map-container iframe { width: 100%; height: 100%; border: none; }
+
+/* ============================================================
+   REGISTRATION FORM
+============================================================ */
+#register { background: var(--dark2); }
+.form-container {
+  max-width: 700px; margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 50px 50px;
+  position: relative;
+  overflow: hidden;
+}
+.form-container::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--red), #ff6b6b, var(--red));
+}
+.form-title {
+  font-family: var(--font-head);
+  font-size: 2.5rem; color: var(--white); margin-bottom: 6px;
+}
+.form-sub { color: var(--muted); font-size: .95rem; margin-bottom: 36px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media(max-width:600px){ .form-grid { grid-template-columns: 1fr; } }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label {
+  font-family: var(--font-cond);
+  font-size: .85rem; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--muted);
+}
+.form-group input, .form-group textarea, .form-group select {
+  background: var(--dark3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 13px 16px;
+  font-family: var(--font-body);
+  font-size: .97rem; color: var(--white);
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(224,16,32,.1);
+}
+.form-group input::placeholder, .form-group textarea::placeholder { color: #444; }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.btn-submit {
+  grid-column: 1 / -1; margin-top: 12px;
+  padding: 15px;
+  background: var(--red);
+  color: var(--white);
+  font-family: var(--font-cond);
+  font-size: 1.05rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  border-radius: 6px;
+  transition: background .2s, transform .2s, box-shadow .2s;
+  box-shadow: 0 4px 20px rgba(224,16,32,.3);
+  width: 100%;
+}
+.btn-submit:hover {
+  background: var(--red2);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(224,16,32,.45);
+}
+.success-msg {
+  display: none; grid-column: 1/-1;
+  background: rgba(34,197,94,.1);
+  border: 1px solid rgba(34,197,94,.3);
+  border-radius: 8px;
+  padding: 20px 24px;
+  text-align: center; color: #4ade80;
+  font-family: var(--font-cond);
+  font-size: 1.1rem; font-weight: 700; letter-spacing: 1px;
+}
+.success-msg i { font-size: 1.5rem; margin-bottom: 8px; display: block; }
+
+/* ============================================================
+   ADMIN PANEL
+============================================================ */
+#admin-overlay {
+  display: none; position: fixed; inset: 0; z-index: 2000;
+  background: rgba(9,9,9,.95); backdrop-filter: blur(16px);
+  padding: var(--nav-h) 0 0;
+  overflow-y: auto;
+}
+#admin-overlay.open { display: block; }
+.admin-login-box {
+  max-width: 420px; margin: 80px auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 48px 40px;
+  position: relative;
+}
+.admin-login-box::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--red); border-radius: 12px 12px 0 0;
+}
+.admin-login-box h2 {
+  font-family: var(--font-head);
+  font-size: 2rem; color: var(--white); margin-bottom: 6px;
+}
+.admin-login-box p { color: var(--muted); font-size: .9rem; margin-bottom: 30px; }
+.admin-field { margin-bottom: 20px; }
+.admin-field label {
+  display: block; margin-bottom: 6px;
+  font-family: var(--font-cond);
+  font-size: .85rem; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--muted);
+}
+.admin-field input {
+  width: 100%;
+  background: var(--dark3); border: 1px solid var(--border);
+  border-radius: 6px; padding: 13px 16px;
+  font-family: var(--font-body); font-size: .97rem; color: var(--white);
+  outline: none; transition: border-color .2s;
+}
+.admin-field input:focus { border-color: var(--red); }
+.admin-error {
+  display: none; background: rgba(224,16,32,.1); border: 1px solid rgba(224,16,32,.3);
+  border-radius: 6px; padding: 10px 16px; margin-bottom: 16px;
+  color: var(--red); font-size: .9rem;
+}
+.btn-login {
+  width: 100%; padding: 14px;
+  background: var(--red); color: var(--white);
+  font-family: var(--font-cond);
+  font-size: 1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  border-radius: 6px;
+  transition: background .2s;
+}
+.btn-login:hover { background: var(--red2); }
+.btn-close-admin {
+  position: fixed; top: 90px; right: 30px;
+  width: 42px; height: 42px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 50%; color: var(--text); font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s, color .2s;
+}
+.btn-close-admin:hover { background: var(--red); color: var(--white); }
+
+/* Admin dashboard */
+.admin-dashboard { display: none; padding: 30px 40px; max-width: 1100px; margin: 0 auto; }
+.admin-dashboard.visible { display: block; }
+.admin-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 40px; flex-wrap: wrap; gap: 16px;
+}
+.admin-header h2 {
+  font-family: var(--font-head);
+  font-size: 2.5rem; color: var(--white);
+}
+.admin-meta { color: var(--muted); font-size: .9rem; }
+.admin-stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px; margin-bottom: 36px;
+}
+.a-stat {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 24px 20px; text-align: center;
+}
+.a-stat-num {
+  font-family: var(--font-head); font-size: 2.8rem; color: var(--red);
+}
+.a-stat-lbl {
+  font-family: var(--font-cond); font-size: .8rem; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--muted); margin-top: 4px;
+}
+.table-wrapper {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+}
+.table-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 28px; border-bottom: 1px solid var(--border);
+}
+.table-header h3 {
+  font-family: var(--font-cond);
+  font-size: 1rem; font-weight: 800; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--white);
+}
+.table-search input {
+  background: var(--dark3); border: 1px solid var(--border);
+  border-radius: 6px; padding: 8px 16px;
+  font-family: var(--font-body); font-size: .88rem; color: var(--text);
+  outline: none; width: 200px;
+  transition: border-color .2s;
+}
+.table-search input:focus { border-color: var(--red); }
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th {
+  padding: 14px 20px;
+  background: rgba(224,16,32,.08);
+  font-family: var(--font-cond);
+  font-size: .8rem; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--red);
+  text-align: left; border-bottom: 1px solid var(--border);
+}
+.admin-table td {
+  padding: 14px 20px;
+  font-size: .92rem; color: var(--text);
+  border-bottom: 1px solid rgba(42,42,42,.6);
+  vertical-align: top;
+}
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background: rgba(255,255,255,.02); }
+.empty-state {
+  text-align: center; padding: 60px 20px;
+  color: var(--muted); font-size: .95rem;
+}
+.empty-state i { font-size: 2rem; margin-bottom: 12px; display: block; color: var(--border); }
+.btn-logout {
+  padding: 9px 20px;
+  background: transparent; border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font-cond);
+  font-size: .85rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  border-radius: 4px; transition: border-color .2s, color .2s;
+}
+.btn-logout:hover { border-color: var(--red); color: var(--red); }
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer {
+  background: var(--dark2);
+  border-top: 1px solid var(--border);
+  padding: 60px 40px 30px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px; max-width: 1200px; margin: 0 auto 50px;
+}
+@media(max-width:900px){ .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:560px){ .footer-grid { grid-template-columns: 1fr; } }
+.footer-brand h3 {
+  font-family: var(--font-head);
+  font-size: 1.8rem; color: var(--white); margin-bottom: 12px;
+}
+.footer-brand h3 span { color: var(--red); }
+.footer-brand p { font-size: .9rem; color: var(--muted); line-height: 1.7; }
+.footer-col h4 {
+  font-family: var(--font-cond);
+  font-size: .85rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--white); margin-bottom: 20px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a {
+  font-size: .9rem; color: var(--muted); transition: color .2s;
+}
+.footer-col ul li a:hover { color: var(--red); }
+.social-icons { display: flex; gap: 12px; margin-top: 20px; }
+.social-icon {
+  width: 40px; height: 40px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: .95rem;
+  transition: background .2s, color .2s, border-color .2s, transform .2s;
+}
+.social-icon:hover {
+  background: var(--red); color: var(--white);
+  border-color: var(--red); transform: translateY(-3px);
+}
+.footer-bottom {
+  max-width: 1200px; margin: 0 auto;
+  padding-top: 24px; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom p { font-size: .85rem; color: var(--muted); }
+.footer-bottom span { color: var(--red); }
+
+/* ============================================================
+   DELETE BUTTON & CONFIRMATION MODAL
+============================================================ */
+.btn-delete {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px;
+  background: rgba(224,16,32,.1);
+  border: 1px solid rgba(224,16,32,.3);
+  color: var(--red);
+  font-family: var(--font-cond);
+  font-size: .78rem; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+  border-radius: 5px;
+  transition: background .2s, border-color .2s, color .2s, transform .15s;
+  white-space: nowrap;
+}
+.btn-delete:hover {
+  background: var(--red); border-color: var(--red); color: var(--white);
+  transform: scale(1.05);
+}
+.btn-delete-all {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 18px;
+  background: transparent;
+  border: 1px solid rgba(224,16,32,.35);
+  color: var(--red);
+  font-family: var(--font-cond);
+  font-size: .82rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  border-radius: 5px;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.btn-delete-all:hover {
+  background: rgba(224,16,32,.15); border-color: var(--red);
+}
+
+/* Row fade-out on delete */
+@keyframes rowDelete {
+  0%   { opacity:1; transform: translateX(0); background: transparent; }
+  30%  { background: rgba(224,16,32,.12); }
+  100% { opacity:0; transform: translateX(40px); }
+}
+.row-deleting { animation: rowDelete .4s ease forwards; }
+
+/* Confirmation Modal */
+#confirmModal {
+  display: none; position: fixed; inset: 0; z-index: 3000;
+  background: rgba(0,0,0,.75); backdrop-filter: blur(8px);
+  align-items: center; justify-content: center;
+}
+#confirmModal.open { display: flex; }
+.confirm-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 40px 44px;
+  max-width: 420px; width: 90%;
+  text-align: center;
+  animation: fadeUp .25s ease;
+  position: relative;
+}
+.confirm-box::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--red); border-radius: 12px 12px 0 0;
+}
+.confirm-icon {
+  width: 64px; height: 64px;
+  background: rgba(224,16,32,.1);
+  border: 2px solid rgba(224,16,32,.3);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; color: var(--red);
+  margin: 0 auto 20px;
+}
+.confirm-box h3 {
+  font-family: var(--font-head);
+  font-size: 1.8rem; color: var(--white); margin-bottom: 8px;
+}
+.confirm-box p { font-size: .95rem; color: var(--muted); line-height: 1.6; margin-bottom: 28px; }
+.confirm-box strong { color: var(--text); }
+.confirm-actions { display: flex; gap: 12px; justify-content: center; }
+.btn-cancel {
+  padding: 11px 28px;
+  background: transparent; border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font-cond); font-size: .9rem; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  border-radius: 6px; transition: border-color .2s, color .2s;
+}
+.btn-cancel:hover { border-color: var(--text); color: var(--text); }
+.btn-confirm-delete {
+  padding: 11px 28px;
+  background: var(--red); color: var(--white);
+  font-family: var(--font-cond); font-size: .9rem; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  border-radius: 6px; transition: background .2s, transform .2s;
+  box-shadow: 0 4px 20px rgba(224,16,32,.3);
+}
+.btn-confirm-delete:hover { background: var(--red2); transform: translateY(-1px); }
+
+/* Toast notification */
+#toast {
+  position: fixed; bottom: 86px; right: 30px; z-index: 3000;
+  background: var(--card); border: 1px solid var(--border);
+  border-left: 3px solid var(--red);
+  border-radius: 8px; padding: 14px 20px;
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-cond); font-size: .9rem; font-weight: 700;
+  letter-spacing: .5px; color: var(--text);
+  opacity: 0; pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity .3s, transform .3s;
+  box-shadow: 0 8px 30px rgba(0,0,0,.4);
+}
+#toast.show { opacity: 1; pointer-events: all; transform: translateY(0); }
+#toast i { color: var(--red); font-size: 1rem; }
+
+/* ============================================================
+   SCROLL TO TOP
+============================================================ */
+#scrollTop {
+  position: fixed; bottom: 30px; right: 30px; z-index: 500;
+  width: 44px; height: 44px;
+  background: var(--red); color: var(--white);
+  border-radius: 8px; font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s, transform .3s;
+  box-shadow: 0 4px 20px rgba(224,16,32,.4);
+}
+#scrollTop.visible { opacity: 1; pointer-events: all; }
+#scrollTop:hover { transform: translateY(-3px); }
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media(max-width:900px){
+  .hero-stats { gap: 30px; }
+  .page-section { padding: calc(var(--nav-h) + 40px) 24px 60px; }
+}
+@media(max-width:768px){
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero-stats { flex-wrap: wrap; gap: 24px; justify-content: center; bottom: 20px; }
+  nav { padding: 0 20px; }
+  .page-section { padding: calc(var(--nav-h) + 30px) 20px 60px; }
+  .form-container { padding: 36px 24px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .admin-dashboard { padding: 20px; }
+  .admin-table { font-size: .8rem; }
+  .admin-table th, .admin-table td { padding: 10px 12px; }
+  .table-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .table-search input { width: 100%; }
+}
+@media(max-width:480px){
+  .hero-stats { gap: 16px; }
+  .stat-num { font-size: 1.8rem; }
+  .btn-close-admin { top: 80px; right: 14px; }
+}
+/* ============================================================
+   CSS GYM IMAGES — No external network required
+   All visuals built with gradients, patterns & SVG data URIs
+============================================================ */
+.gym-img {
+  width: 100%; height: 100%;
+  background-size: cover; background-position: center;
+  transition: transform .5s ease;
+}
+.gallery-card:hover .gym-img,
+.program-card:hover .gym-img { transform: scale(1.07); }
+
+/* ---- Gallery images ---- */
+/* 1: Main Gym Floor — warm tungsten lights over equipment rows */
+.gym-img-1 {
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 80%, rgba(255,140,0,.18) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 50% at 20% 50%, rgba(224,16,32,.12) 0%, transparent 60%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0px, rgba(255,255,255,.03) 1px, transparent 1px, transparent 60px),
+    repeating-linear-gradient(0deg,  rgba(255,255,255,.02) 0px, rgba(255,255,255,.02) 1px, transparent 1px, transparent 80px),
+    linear-gradient(180deg, #1a0a00 0%, #2d1200 30%, #1a0800 60%, #0d0d0d 100%);
+}
+/* 2: Strength Zone — deep red, iron plates motif */
+.gym-img-2 {
+  background:
+    radial-gradient(circle at 70% 40%, rgba(224,16,32,.3) 0%, transparent 50%),
+    repeating-radial-gradient(circle at 50% 50%, transparent 20px, rgba(200,0,0,.05) 21px, transparent 22px, transparent 40px),
+    linear-gradient(135deg, #1a0000 0%, #2a0505 50%, #0d0d0d 100%);
+}
+/* 3: Cardio Area — electric blue-tinted treadmill lights */
+.gym-img-3 {
+  background:
+    radial-gradient(ellipse 80% 30% at 50% 100%, rgba(0,100,255,.15) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 80% 30%, rgba(224,16,32,.2) 0%, transparent 60%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.02) 0px, rgba(255,255,255,.02) 1px, transparent 1px, transparent 30px),
+    linear-gradient(160deg, #050510 0%, #0a0a1a 40%, #1a0505 100%);
+}
+/* 4: Free Weights — rack of dumbbells, dark steel */
+.gym-img-4 {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0px, rgba(255,255,255,.04) 4px, transparent 4px, transparent 28px),
+    radial-gradient(ellipse at 30% 60%, rgba(224,16,32,.2) 0%, transparent 50%),
+    linear-gradient(180deg, #111 0%, #1c0808 50%, #111 100%);
+}
+/* 5: Yoga Studio — soft purple-lavender calm */
+.gym-img-5 {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 60%, rgba(150,80,200,.2) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(224,16,32,.1) 0%, transparent 60%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.015) 0px, rgba(255,255,255,.015) 1px, transparent 1px, transparent 40px),
+    linear-gradient(160deg, #0a0010 0%, #120820 50%, #0d0808 100%);
+}
+/* 6: Boxing Area — red ropes and canvas under spotlight */
+.gym-img-6 {
+  background:
+    radial-gradient(circle at 50% 40%, rgba(224,16,32,.35) 0%, rgba(224,16,32,.1) 30%, transparent 60%),
+    repeating-linear-gradient(0deg,   rgba(200,0,0,.07) 0px, rgba(200,0,0,.07) 3px, transparent 3px, transparent 30px),
+    repeating-linear-gradient(90deg,  rgba(200,0,0,.07) 0px, rgba(200,0,0,.07) 3px, transparent 3px, transparent 30px),
+    linear-gradient(180deg, #1a0000 0%, #2a0202 50%, #0d0000 100%);
+}
+/* 7: Personal Training — coach with client, side-lit */
+.gym-img-7 {
+  background:
+    radial-gradient(ellipse 50% 80% at 25% 50%, rgba(255,120,0,.15) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 75% 30%, rgba(224,16,32,.15) 0%, transparent 60%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.02) 0px, rgba(255,255,255,.02) 1px, transparent 1px, transparent 50px),
+    linear-gradient(135deg, #120800 0%, #1a0a00 40%, #0d0d0d 100%);
+}
+/* 8: Locker Room — clean chrome, cool blue-grey */
+.gym-img-8 {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0px, rgba(255,255,255,.04) 1px, transparent 1px, transparent 50px),
+    repeating-linear-gradient(0deg,  rgba(255,255,255,.02) 0px, rgba(255,255,255,.02) 1px, transparent 1px, transparent 50px),
+    radial-gradient(ellipse at 50% 0%, rgba(100,140,200,.15) 0%, transparent 60%),
+    linear-gradient(180deg, #080c12 0%, #0d1018 50%, #080808 100%);
+}
+/* 9: Spin Classes — dark studio with neon floor lights */
+.gym-img-9 {
+  background:
+    radial-gradient(ellipse 80% 30% at 50% 100%, rgba(224,16,32,.3) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 40% at 20% 60%, rgba(255,80,0,.15) 0%, transparent 50%),
+    repeating-linear-gradient(45deg, rgba(224,16,32,.04) 0px, rgba(224,16,32,.04) 1px, transparent 1px, transparent 25px),
+    linear-gradient(180deg, #0d0000 0%, #1a0505 40%, #0d0000 100%);
+}
+
+/* ---- Program card images ---- */
+.gym-img-strength {
+  background:
+    radial-gradient(circle at 60% 35%, rgba(224,16,32,.4) 0%, rgba(180,10,20,.15) 35%, transparent 65%),
+    repeating-radial-gradient(circle at 50% 50%, transparent 15px, rgba(200,0,0,.06) 16px, transparent 17px, transparent 32px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='28' fill='none' stroke='rgba(224,16,32,.12)' stroke-width='3'/%3E%3Ccircle cx='40' cy='40' r='18' fill='none' stroke='rgba(224,16,32,.08)' stroke-width='2'/%3E%3Crect x='4' y='37' width='72' height='6' rx='3' fill='rgba(255,255,255,.04)'/%3E%3C/svg%3E") center/80px 80px,
+    linear-gradient(135deg, #1a0000 0%, #2d0808 50%, #111 100%);
+}
+.gym-img-endurance {
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 80%, rgba(255,80,0,.25) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 70% 20%, rgba(224,16,32,.2) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M10 50 Q30 10 50 50' fill='none' stroke='rgba(255,80,0,.1)' stroke-width='2'/%3E%3C/svg%3E") center/60px 60px,
+    linear-gradient(160deg, #0a0500 0%, #1a0800 40%, #0d0d0d 100%);
+}
+.gym-img-yoga {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(140,70,180,.2) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 30% at 80% 80%, rgba(224,16,32,.1) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Ccircle cx='50' cy='50' r='40' fill='none' stroke='rgba(180,100,220,.08)' stroke-width='1'/%3E%3Ccircle cx='50' cy='50' r='25' fill='none' stroke='rgba(180,100,220,.06)' stroke-width='1'/%3E%3Ccircle cx='50' cy='50' r='10' fill='rgba(180,100,220,.05)'/%3E%3C/svg%3E") center/100px 100px,
+    linear-gradient(160deg, #080012 0%, #100820 60%, #0a0808 100%);
+}
+
+/* ---- About image ---- */
+.gym-img-about {
+  background:
+    radial-gradient(ellipse 60% 40% at 30% 60%, rgba(255,120,0,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 70% 30%, rgba(224,16,32,.22) 0%, transparent 60%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.02) 0px, rgba(255,255,255,.02) 1px, transparent 1px, transparent 60px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.015) 0px, rgba(255,255,255,.015) 1px, transparent 1px, transparent 60px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ccircle cx='60' cy='60' r='50' fill='none' stroke='rgba(224,16,32,.06)' stroke-width='2'/%3E%3Ccircle cx='60' cy='60' r='35' fill='none' stroke='rgba(224,16,32,.04)' stroke-width='2'/%3E%3Cpath d='M20 60 h80 M60 20 v80' stroke='rgba(255,255,255,.03)' stroke-width='1'/%3E%3C/svg%3E") center/120px 120px,
+    linear-gradient(135deg, #1a0800 0%, #2d1000 30%, #1a0505 60%, #0d0d0d 100%);
+}
+
+/* Gallery card img -> gym-img fill fix */
+.gallery-card .gym-img {
+  position: absolute; inset: 0;
+  border-radius: inherit;
+}
+.gallery-card { position: relative; }
+
+</style>
+</head>
+<body>
+
+<!-- ====== NAV ====== -->
+<nav>
+  <div class="nav-logo"><span>LEGEND</span> GYM</div>
+
+  <ul class="nav-links">
+    <li><a href="#" onclick="showSection('hero')" class="active" id="nav-home">Home</a></li>
+    <li><a href="#" onclick="showSection('fitness')" id="nav-fitness">Fitness Club</a></li>
+    <li><a href="#" onclick="showSection('training')" id="nav-training">Training Program</a></li>
+    <li><a href="#" onclick="showSection('about')" id="nav-about">About Us</a></li>
+    <li><a href="#" onclick="showSection('findus')" id="nav-findus">Find Us</a></li>
+    <li><a href="#" onclick="showSection('register')" id="nav-register">Join Now</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="btn-admin" onclick="openAdmin()"><i class="fa-solid fa-shield-halved"></i> Admin Login</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMobile()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showSection('hero');closeMobile()">Home</a>
+  <a href="#" onclick="showSection('fitness');closeMobile()">Fitness Club</a>
+  <a href="#" onclick="showSection('training');closeMobile()">Training Program</a>
+  <a href="#" onclick="showSection('about');closeMobile()">About Us</a>
+  <a href="#" onclick="showSection('findus');closeMobile()">Find Us</a>
+  <a href="#" onclick="showSection('register');closeMobile()">Join Now</a>
+  <button onclick="openAdmin();closeMobile()">Admin Login</button>
+</div>
+
+<!-- ====== HERO ====== -->
+<div id="s-hero" class="section active">
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Est. 2018 · Pune's Premier Fitness Center</div>
+      <h1 class="hero-title">
+        Train Hard.<br><span>Stay Strong.</span><br>Become a Legend.
+      </h1>
+      <p class="hero-sub">Unlock your full potential with world-class equipment, expert trainers, and a community built around results.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="showSection('register')">Start Your Journey</button>
+        <button class="btn-outline" onclick="showSection('training')">Explore Programs</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">1200<span style="color:var(--red2)">+</span></div><div class="stat-lbl">Members</div></div>
+      <div class="stat"><div class="stat-num">15<span style="color:var(--red2)">+</span></div><div class="stat-lbl">Expert Trainers</div></div>
+      <div class="stat"><div class="stat-num">6</div><div class="stat-lbl">Years Strong</div></div>
+      <div class="stat"><div class="stat-num">98<span style="color:var(--red2)">%</span></div><div class="stat-lbl">Satisfaction</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ====== FITNESS CLUB ====== -->
+<div id="s-fitness" class="section">
+  <div class="page-section">
+    <div class="section-title">Fitness <span>Club</span></div>
+    <div class="section-divider"></div>
+    <p class="section-sub">Step inside Legend Gym — a world-class facility designed for every level, from beginners to elite athletes.</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-card tall">
+        <div class="gym-img gym-img-1"></div>
+        <div class="gallery-card-overlay"><span class="gallery-card-label">Main Gym Floor</span></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gym-img gym-img-2"></div>
+        <div class="gallery-card-overlay"><span class="gallery-card-label">Strength Zone</span></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gym-img gym-img-3"></div>
+        <div class="gallery-card-overlay"><span class="gallery-card-label">Cardio Area</span></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gym-img gym-img-4"></div>
+        <div class="gallery-card-overlay"><span class="gallery-card-label">Free Weights</span></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gym-img gym-img-5"></div>
+        <div class="gallery-card-overlay"><span class="gallery-card-label">Yoga Studio</span></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gym-img gym-img-6"></div>
+        <div class="gallery-card-overlay"><span class="gallery-card-label">Boxing Area</span></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gym-img gym-img-7"></div>
+        <div class="gallery-card-overlay"><span class="gallery-card-label">Personal Training</span></div>
+      </div>
+      <div class="gallery-card tall">
+        <div class="gym-img gym-img-8"></div>
+        <div class="gallery-card-overlay"><span class="gallery-card-label">Premium Locker Room</span></div>
+      </div>
+      <div class="gallery-card">
+        <div class="gym-img gym-img-9"></div>
+        <div class="gallery-card-overlay"><span class="gallery-card-label">Spin Classes</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== TRAINING PROGRAM ====== -->
+<div id="s-training" class="section">
+  <div class="page-section">
+    <div class="section-title">Training <span>Programs</span></div>
+    <div class="section-divider"></div>
+    <p class="section-sub">Choose a program designed and led by certified coaches. Every path leads to greatness.</p>
+
+    <div class="programs-grid">
+      <!-- Strength -->
+      <div class="program-card">
+        <div class="program-img">
+          <div class="gym-img gym-img-strength" style="width:100%;height:100%"></div>
+        </div>
+        <div class="program-body">
+          <div class="program-icon"><i class="fa-solid fa-dumbbell"></i></div>
+          <div class="program-name">Strength Training</div>
+          <p class="program-desc">Build raw power and muscle mass with progressive overload techniques. Our strength program is backed by science and delivered by elite coaches.</p>
+          <div class="program-features">
+            <span class="feat-tag">Power Lifting</span>
+            <span class="feat-tag">Muscle Building</span>
+            <span class="feat-tag">Body Composition</span>
+            <span class="feat-tag">All Levels</span>
+          </div>
+        </div>
+      </div>
+      <!-- Endurance -->
+      <div class="program-card">
+        <div class="program-img">
+          <div class="gym-img gym-img-endurance" style="width:100%;height:100%"></div>
+        </div>
+        <div class="program-body">
+          <div class="program-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+          <div class="program-name">Endurance Training</div>
+          <p class="program-desc">Increase cardiovascular capacity and stamina. From HIIT circuits to long-distance conditioning, build the engine that never quits.</p>
+          <div class="program-features">
+            <span class="feat-tag">HIIT</span>
+            <span class="feat-tag">Cardio</span>
+            <span class="feat-tag">Fat Loss</span>
+            <span class="feat-tag">Stamina</span>
+          </div>
+        </div>
+      </div>
+      <!-- Yoga -->
+      <div class="program-card">
+        <div class="program-img">
+          <div class="gym-img gym-img-yoga" style="width:100%;height:100%"></div>
+        </div>
+        <div class="program-body">
+          <div class="program-icon"><i class="fa-solid fa-spa"></i></div>
+          <div class="program-name">Yoga Training</div>
+          <p class="program-desc">Restore balance between mind and body. Improve flexibility, core strength, and mental clarity with our certified yoga instructors.</p>
+          <div class="program-features">
+            <span class="feat-tag">Flexibility</span>
+            <span class="feat-tag">Mindfulness</span>
+            <span class="feat-tag">Core Strength</span>
+            <span class="feat-tag">Recovery</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== ABOUT US ====== -->
+<div id="s-about" class="section">
+  <div class="page-section">
+    <div class="section-title">About <span>Us</span></div>
+    <div class="section-divider"></div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Welcome to <strong>Legend Gym</strong> — where strength, discipline, and transformation begin.</p>
+        <p>At Legend Gym, we believe fitness is more than just lifting weights; it's about building confidence, improving health, and becoming the strongest version of yourself. Our gym is designed to create a motivating and energetic environment for beginners, fitness enthusiasts, and professional athletes alike.</p>
+        <p>With modern equipment, expert trainers, and personalized workout programs, we help our members achieve goals such as:</p>
+        <ul class="about-list">
+          <li><i class="fa-solid fa-chevron-right"></i> Muscle building &amp; body transformation</li>
+          <li><i class="fa-solid fa-chevron-right"></i> Weight loss &amp; fat loss</li>
+          <li><i class="fa-solid fa-chevron-right"></i> Strength training &amp; overall fitness improvement</li>
+        </ul>
+
+        <p><strong>Why Choose Legend Gym?</strong></p>
+        <ul class="about-list">
+          <li><i class="fa-solid fa-check"></i> Latest cardio and strength equipment</li>
+          <li><i class="fa-solid fa-check"></i> Certified and supportive trainers</li>
+          <li><i class="fa-solid fa-check"></i> Clean and hygienic workout space</li>
+          <li><i class="fa-solid fa-check"></i> Personalized training guidance</li>
+          <li><i class="fa-solid fa-check"></i> Friendly and motivating atmosphere</li>
+          <li><i class="fa-solid fa-check"></i> Affordable membership plans</li>
+        </ul>
+
+        <div class="about-highlight">
+          <h4>Our Mission</h4>
+          <p>To inspire people to live healthier, stronger, and more confident lives through proper fitness training and dedication.</p>
+        </div>
+        <div class="about-highlight">
+          <h4>Our Vision</h4>
+          <p>To become a trusted fitness destination that helps every member unlock their true potential and create a legendary lifestyle.</p>
+        </div>
+        <p>At Legend Gym, every workout brings you one step closer to greatness.</p>
+      </div>
+
+      <div class="about-image-stack">
+        <div class="gym-img gym-img-about" style="width:100%;height:380px;border-radius:8px;border:2px solid var(--border)"></div>
+        <div class="about-badge">
+          <span>6+</span>
+          <span>Years of Excellence</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FIND US ====== -->
+<div id="s-findus" class="section">
+  <div class="page-section">
+    <div class="section-title">Find <span>Us</span></div>
+    <div class="section-divider"></div>
+
+    <div class="findus-grid">
+      <div>
+        <div class="address-card">
+          <h3><i class="fa-solid fa-location-dot"></i> Our Location</h3>
+          <div class="address-row">
+            <div class="address-icon"><i class="fa-solid fa-map-pin"></i></div>
+            <div class="address-detail">
+              <h5>Address</h5>
+              <p>Livmo Hinjewadi, Phase 3,<br>Near TCS Circle, Pune</p>
+            </div>
+          </div>
+          <div class="address-row">
+            <div class="address-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="address-detail">
+              <h5>Phone</h5>
+              <p>+91 98765 43210</p>
+            </div>
+          </div>
+          <div class="address-row">
+            <div class="address-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="address-detail">
+              <h5>Email</h5>
+              <p>info@legendgym.in</p>
+            </div>
+          </div>
+          <div class="address-row">
+            <div class="address-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="address-detail">
+              <h5>Gym Hours</h5>
+              <table class="hours-table">
+                <tr><td>Mon – Fri</td><td>5:00 AM – 11:00 PM</td></tr>
+                <tr><td>Saturday</td><td>6:00 AM – 10:00 PM</td></tr>
+                <tr><td>Sunday</td><td>7:00 AM – 8:00 PM</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-container">
+        <!-- Google Maps embed for Hinjewadi Phase 3, Pune -->
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3781.4578282344715!2d73.71946!3d18.59266!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bb077a5abc0b%3A0x4b7b27b7f1c3f1e8!2sHinjewadi%20Phase%203%2C%20Pune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Legend Gym Location">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== REGISTER ====== -->
+<div id="s-register" class="section">
+  <section id="register">
+    <div class="page-section">
+      <div class="section-title">Join <span>Legend Gym</span></div>
+      <div class="section-divider"></div>
+      <p class="section-sub">Fill in your details and one of our team will reach out to get you started on your fitness journey.</p>
+
+      <div class="form-container">
+        <div class="form-title">Member Registration</div>
+        <p class="form-sub">Start your transformation today — we'll take it from here.</p>
+
+        <div class="form-grid" id="regForm">
+          <div class="form-group">
+            <label for="fullName"><i class="fa-solid fa-user"></i> Full Name</label>
+            <input type="text" id="fullName" placeholder="e.g. Arjun Sharma" required/>
+          </div>
+          <div class="form-group">
+            <label for="phone"><i class="fa-solid fa-phone"></i> Phone Number</label>
+            <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required/>
+          </div>
+          <div class="form-group">
+            <label for="email"><i class="fa-solid fa-envelope"></i> Email ID</label>
+            <input type="email" id="email" placeholder="you@example.com" required/>
+          </div>
+          <div class="form-group">
+            <label for="program"><i class="fa-solid fa-dumbbell"></i> Interested Program</label>
+            <select id="program">
+              <option value="">Select a Program</option>
+              <option>Strength Training</option>
+              <option>Endurance Training</option>
+              <option>Yoga Training</option>
+              <option>General Fitness</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="address"><i class="fa-solid fa-location-dot"></i> Address</label>
+            <textarea id="address" placeholder="Your full address..."></textarea>
+          </div>
+          <div class="success-msg" id="successMsg">
+            <i class="fa-solid fa-circle-check"></i>
+            Registration successful! Welcome to Legend Gym. We'll contact you shortly.
+          </div>
+          <button class="btn-submit" onclick="submitForm()">
+            <i class="fa-solid fa-bolt"></i> Register Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3><span>LEGEND</span> GYM</h3>
+      <p>Where strength, discipline, and transformation begin. Join over 1,200 members who have already chosen the legendary path.</p>
+      <div class="social-icons">
+        <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" class="social-icon" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#" onclick="showSection('hero')">Home</a></li>
+        <li><a href="#" onclick="showSection('fitness')">Fitness Club</a></li>
+        <li><a href="#" onclick="showSection('training')">Training Programs</a></li>
+        <li><a href="#" onclick="showSection('about')">About Us</a></li>
+        <li><a href="#" onclick="showSection('findus')">Find Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#" onclick="showSection('training')">Strength Training</a></li>
+        <li><a href="#" onclick="showSection('training')">Endurance Training</a></li>
+        <li><a href="#" onclick="showSection('training')">Yoga Training</a></li>
+        <li><a href="#" onclick="showSection('training')">Personal Training</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">Livmo Hinjewadi Phase 3,<br>Near TCS Circle, Pune</a></li>
+        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+        <li><a href="mailto:info@legendgym.in">info@legendgym.in</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 <span>Legend Gym</span>. All rights reserved.</p>
+    <p>Designed with <span>♥</span> for Legends</p>
+  </div>
+</footer>
+
+<!-- ====== ADMIN OVERLAY ====== -->
+<div id="admin-overlay">
+  <button class="btn-close-admin" onclick="closeAdmin()" title="Close"><i class="fa-solid fa-xmark"></i></button>
+
+  <!-- Login Box -->
+  <div id="adminLogin">
+    <div class="admin-login-box">
+      <h2>Admin <span style="color:var(--red)">Login</span></h2>
+      <p>Enter your credentials to access the dashboard.</p>
+      <div class="admin-error" id="adminError">Incorrect password. Please try again.</div>
+      <div class="admin-field">
+        <label>Username</label>
+        <input type="text" id="adminUser" value="admin" readonly style="opacity:.5"/>
+      </div>
+      <div class="admin-field">
+        <label>Password</label>
+        <input type="password" id="adminPass" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"/>
+      </div>
+      <button class="btn-login" onclick="doLogin()">
+        <i class="fa-solid fa-right-to-bracket"></i> Login
+      </button>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="admin-dashboard" id="adminDash">
+    <div class="admin-header">
+      <div>
+        <h2>Admin <span style="color:var(--red)">Dashboard</span></h2>
+        <p class="admin-meta">Legend Gym · Member Management System</p>
+      </div>
+      <button class="btn-logout" onclick="doLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+
+    <div class="admin-stats" id="adminStats"></div>
+
+    <div class="table-wrapper">
+      <div class="table-header">
+        <h3><i class="fa-solid fa-users"></i> Registered Members</h3>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <div class="table-search">
+            <input type="text" id="searchInput" placeholder="Search members..." oninput="renderTable()"/>
+          </div>
+          <button class="btn-delete-all" onclick="confirmDeleteAll()">
+            <i class="fa-solid fa-trash-can"></i> Delete All
+          </button>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="admin-table" id="adminTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Program</th>
+              <th>Address</th>
+              <th>Date</th>
+              <th style="text-align:center">Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scroll to top -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
+  <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<!-- ====== CONFIRM DELETE MODAL ====== -->
+<div id="confirmModal">
+  <div class="confirm-box">
+    <div class="confirm-icon"><i class="fa-solid fa-trash-can"></i></div>
+    <h3 id="confirmTitle">Delete Member</h3>
+    <p id="confirmMsg">Are you sure? This action cannot be undone.</p>
+    <div class="confirm-actions">
+      <button class="btn-cancel" onclick="closeConfirm()">Cancel</button>
+      <button class="btn-confirm-delete" id="confirmBtn" onclick="executeDelete()">
+        <i class="fa-solid fa-trash-can"></i> Delete
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"><i class="fa-solid fa-circle-check"></i> <span id="toastMsg"></span></div>
+
+<!-- ====== JAVASCRIPT ====== -->
+<script>
+/* ---- Section Navigation ---- */
+const SECTIONS = ['hero','fitness','training','about','findus','register'];
+const NAV_IDS  = ['nav-home','nav-fitness','nav-training','nav-about','nav-findus','nav-register'];
+
+function showSection(name){
+  SECTIONS.forEach(s => {
+    document.getElementById('s-'+s).classList.toggle('active', s === name);
+  });
+  NAV_IDS.forEach((id,i) => {
+    const el = document.getElementById(id);
+    if(el) el.classList.toggle('active', SECTIONS[i] === name);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  return false;
+}
+
+/* ---- Mobile Menu ---- */
+function toggleMobile(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('hamburger').classList.toggle('open');
+}
+function closeMobile(){
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+/* ---- Scroll to top ---- */
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
+});
+
+/* ---- Form Submission (stores in localStorage – replace with API call for real backend) ---- */
+function submitForm(){
+  const name    = document.getElementById('fullName').value.trim();
+  const phone   = document.getElementById('phone').value.trim();
+  const email   = document.getElementById('email').value.trim();
+  const address = document.getElementById('address').value.trim();
+  const program = document.getElementById('program').value;
+
+  if(!name || !phone || !email){
+    alert('Please fill in Name, Phone, and Email fields.');
+    return;
+  }
+  const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!emailRx.test(email)){
+    alert('Please enter a valid email address.');
+    return;
+  }
+
+  const members = JSON.parse(localStorage.getItem('legendMembers') || '[]');
+  members.push({
+    name, phone, email, address, program,
+    date: new Date().toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'})
+  });
+  localStorage.setItem('legendMembers', JSON.stringify(members));
+
+  // Show success
+  document.getElementById('successMsg').style.display = 'block';
+  // Clear fields
+  ['fullName','phone','email','address'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('program').value = '';
+  setTimeout(() => document.getElementById('successMsg').style.display = 'none', 5000);
+}
+
+/* ---- Admin ---- */
+const ADMIN_PASS = 'Jeet@2511';
+
+function openAdmin(){
+  document.getElementById('admin-overlay').classList.add('open');
+  document.getElementById('adminPass').value = '';
+  document.getElementById('adminError').style.display = 'none';
+  document.getElementById('adminLogin').style.display = 'block';
+  document.getElementById('adminDash').classList.remove('visible');
+}
+function closeAdmin(){
+  document.getElementById('admin-overlay').classList.remove('open');
+}
+function doLogin(){
+  const pass = document.getElementById('adminPass').value;
+  if(pass === ADMIN_PASS){
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminError').style.display = 'none';
+    document.getElementById('adminDash').classList.add('visible');
+    renderAdminStats();
+    renderTable();
+  } else {
+    document.getElementById('adminError').style.display = 'block';
+  }
+}
+function doLogout(){
+  document.getElementById('adminDash').classList.remove('visible');
+  document.getElementById('adminLogin').style.display = 'block';
+  document.getElementById('adminPass').value = '';
+}
+
+function renderAdminStats(){
+  const members = JSON.parse(localStorage.getItem('legendMembers') || '[]');
+  const programs = {};
+  members.forEach(m => { if(m.program) programs[m.program] = (programs[m.program]||0)+1; });
+  const topProg = Object.keys(programs).sort((a,b)=>programs[b]-programs[a])[0] || '—';
+
+  document.getElementById('adminStats').innerHTML = `
+    <div class="a-stat"><div class="a-stat-num">${members.length}</div><div class="a-stat-lbl">Total Members</div></div>
+    <div class="a-stat"><div class="a-stat-num">${programs['Strength Training']||0}</div><div class="a-stat-lbl">Strength</div></div>
+    <div class="a-stat"><div class="a-stat-num">${programs['Endurance Training']||0}</div><div class="a-stat-lbl">Endurance</div></div>
+    <div class="a-stat"><div class="a-stat-num">${programs['Yoga Training']||0}</div><div class="a-stat-lbl">Yoga</div></div>
+  `;
+}
+
+function renderTable(){
+  const members = JSON.parse(localStorage.getItem('legendMembers') || '[]');
+  const q = (document.getElementById('searchInput').value || '').toLowerCase();
+  const filtered = members.map((m,realIdx) => ({...m, _realIdx: realIdx}))
+    .filter(m =>
+      m.name.toLowerCase().includes(q) ||
+      m.email.toLowerCase().includes(q) ||
+      m.phone.includes(q)
+    );
+
+  const tbody = document.getElementById('adminTableBody');
+  if(!filtered.length){
+    tbody.innerHTML = `<tr><td colspan="8">
+      <div class="empty-state">
+        <i class="fa-solid fa-users-slash"></i>
+        ${members.length ? 'No members match your search.' : 'No members registered yet.'}
+      </div>
+    </td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filtered.map((m,i) => `
+    <tr id="row-${m._realIdx}">
+      <td style="color:var(--muted)">${i+1}</td>
+      <td><strong>${escHtml(m.name)}</strong></td>
+      <td>${escHtml(m.email)}</td>
+      <td>${escHtml(m.phone)}</td>
+      <td><span class="feat-tag">${escHtml(m.program||'General')}</span></td>
+      <td style="max-width:180px;word-break:break-word">${escHtml(m.address||'—')}</td>
+      <td style="color:var(--muted)">${escHtml(m.date)}</td>
+      <td style="text-align:center">
+        <button class="btn-delete" onclick="confirmDelete(${m._realIdx}, '${escHtml(m.name).replace(/'/g,"\\'")}')">
+          <i class="fa-solid fa-trash-can"></i> Delete
+        </button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+/* ---- Delete logic ---- */
+let _pendingDeleteIdx = null;
+let _pendingDeleteAll = false;
+
+function confirmDelete(idx, name){
+  _pendingDeleteIdx = idx;
+  _pendingDeleteAll = false;
+  document.getElementById('confirmTitle').textContent = 'Delete Member';
+  document.getElementById('confirmMsg').innerHTML =
+    `Are you sure you want to remove <strong style="color:var(--white)">${escHtml(name)}</strong> from the database? This cannot be undone.`;
+  document.getElementById('confirmBtn').innerHTML =
+    '<i class="fa-solid fa-trash-can"></i> Delete';
+  document.getElementById('confirmModal').classList.add('open');
+}
+
+function confirmDeleteAll(){
+  const members = JSON.parse(localStorage.getItem('legendMembers') || '[]');
+  if(!members.length){ showToast('No members to delete.'); return; }
+  _pendingDeleteAll = true;
+  _pendingDeleteIdx = null;
+  document.getElementById('confirmTitle').textContent = 'Delete All Members';
+  document.getElementById('confirmMsg').innerHTML =
+    `Are you sure you want to delete <strong style="color:var(--white)">all ${members.length} member(s)</strong>? This action is permanent and cannot be undone.`;
+  document.getElementById('confirmBtn').innerHTML =
+    '<i class="fa-solid fa-skull"></i> Delete All';
+  document.getElementById('confirmModal').classList.add('open');
+}
+
+function closeConfirm(){
+  document.getElementById('confirmModal').classList.remove('open');
+  /* NOTE: do NOT reset _pending vars here — executeDelete reads them after closing */
+}
+
+function executeDelete(){
+  /* Snapshot and clear pending state BEFORE closing modal */
+  const doAll = _pendingDeleteAll;
+  const doIdx = _pendingDeleteIdx;
+  _pendingDeleteAll = false;
+  _pendingDeleteIdx = null;
+
+  document.getElementById('confirmModal').classList.remove('open');
+
+  if(doAll){
+    const rows = document.querySelectorAll('#adminTableBody tr[id^="row-"]');
+    rows.forEach((r, i) => {
+      r.style.animationDelay = (i * 50) + 'ms';
+      r.classList.add('row-deleting');
+    });
+    setTimeout(() => {
+      localStorage.setItem('legendMembers', JSON.stringify([]));
+      renderAdminStats();
+      renderTable();
+      showToast('All members deleted successfully.');
+    }, rows.length * 50 + 450);
+    return;
+  }
+
+  if(doIdx === null) return;
+
+  const row = document.getElementById('row-' + doIdx);
+  if(row) row.classList.add('row-deleting');
+
+  setTimeout(() => {
+    const members = JSON.parse(localStorage.getItem('legendMembers') || '[]');
+    const deleted = members.splice(doIdx, 1);
+    localStorage.setItem('legendMembers', JSON.stringify(members));
+    renderAdminStats();
+    renderTable();
+    showToast('"' + (deleted[0] ? deleted[0].name : 'Member') + '" deleted successfully.');
+  }, 450);
+}
+
+/* ---- Toast ---- */
+let _toastTimer = null;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  const span = document.getElementById('toastMsg');
+  if(span) span.textContent = msg;
+  t.classList.add('show');
+  if(_toastTimer) clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+/* ---- Close modal on backdrop click (deferred so DOM is ready) ---- */
+window.addEventListener('DOMContentLoaded', function(){
+  const modal = document.getElementById('confirmModal');
+  if(modal){
+    modal.addEventListener('click', function(e){
+      if(e.target === this) closeConfirm();
+    });
+  }
+});
+
+function escHtml(str){
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ---- Close admin on Escape ---- */
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') closeAdmin();
+});
+</script>
+</body>
+</html>
